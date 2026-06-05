@@ -1,0 +1,944 @@
+‎<!DOCTYPE html>
+‎<html lang="id">
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎<title>Hidup Lebih Baik</title>
+‎<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+‎<style>
+‎  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+‎
+‎  :root {
+‎    --cream: #F7F3EC;
+‎    --ink: #1C1A16;
+‎    --muted: #6B6760;
+‎    --accent: #D4622A;
+‎    --accent-light: #FAE8DF;
+‎    --green: #3A6A4A;
+‎    --green-light: #E3EFE7;
+‎    --blue: #1E4D78;
+‎    --blue-light: #E0EBF5;
+‎    --gold: #B8860B;
+‎    --gold-light: #FDF4DC;
+‎    --border: rgba(28,26,22,0.12);
+‎    --card: #FFFFFF;
+‎  }
+‎
+‎  html { scroll-behavior: smooth; }
+‎
+‎  body {
+‎    font-family: 'DM Sans', sans-serif;
+‎    background: var(--cream);
+‎    color: var(--ink);
+‎    font-size: 16px;
+‎    line-height: 1.7;
+‎    overflow-x: hidden;
+‎  }
+‎
+‎  /* NAV */
+‎  nav {
+‎    position: sticky;
+‎    top: 0;
+‎    z-index: 100;
+‎    background: rgba(247,243,236,0.92);
+‎    backdrop-filter: blur(12px);
+‎    border-bottom: 1px solid var(--border);
+‎    padding: 0 5%;
+‎    display: flex;
+‎    align-items: center;
+‎    justify-content: space-between;
+‎    height: 60px;
+‎  }
+‎
+‎  .nav-logo {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: 1.2rem;
+‎    font-weight: 700;
+‎    letter-spacing: -0.02em;
+‎  }
+‎
+‎  .nav-logo span { color: var(--accent); }
+‎
+‎  nav ul {
+‎    list-style: none;
+‎    display: flex;
+‎    gap: 2rem;
+‎  }
+‎
+‎  nav a {
+‎    text-decoration: none;
+‎    color: var(--muted);
+‎    font-size: 0.88rem;
+‎    font-weight: 500;
+‎    letter-spacing: 0.02em;
+‎    transition: color 0.2s;
+‎  }
+‎
+‎  nav a:hover { color: var(--ink); }
+‎
+‎  /* HERO */
+‎  .hero {
+‎    padding: 100px 5% 80px;
+‎    max-width: 1100px;
+‎    margin: 0 auto;
+‎    display: grid;
+‎    grid-template-columns: 1fr 1fr;
+‎    gap: 60px;
+‎    align-items: center;
+‎  }
+‎
+‎  .hero-tag {
+‎    display: inline-block;
+‎    background: var(--accent-light);
+‎    color: var(--accent);
+‎    font-size: 0.78rem;
+‎    font-weight: 500;
+‎    letter-spacing: 0.08em;
+‎    text-transform: uppercase;
+‎    padding: 6px 14px;
+‎    border-radius: 100px;
+‎    margin-bottom: 1.5rem;
+‎  }
+‎
+‎  .hero h1 {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: clamp(2.4rem, 4vw, 3.6rem);
+‎    font-weight: 700;
+‎    line-height: 1.15;
+‎    letter-spacing: -0.03em;
+‎    margin-bottom: 1.2rem;
+‎  }
+‎
+‎  .hero h1 em {
+‎    font-style: italic;
+‎    color: var(--accent);
+‎  }
+‎
+‎  .hero p {
+‎    color: var(--muted);
+‎    font-size: 1.05rem;
+‎    margin-bottom: 2rem;
+‎    max-width: 420px;
+‎  }
+‎
+‎  .hero-cta {
+‎    display: inline-flex;
+‎    align-items: center;
+‎    gap: 8px;
+‎    background: var(--ink);
+‎    color: var(--cream);
+‎    padding: 14px 28px;
+‎    border-radius: 100px;
+‎    text-decoration: none;
+‎    font-weight: 500;
+‎    font-size: 0.92rem;
+‎    transition: transform 0.2s, background 0.2s;
+‎  }
+‎
+‎  .hero-cta:hover { background: var(--accent); transform: translateY(-2px); }
+‎
+‎  .hero-visual {
+‎    display: grid;
+‎    grid-template-columns: 1fr 1fr;
+‎    gap: 14px;
+‎  }
+‎
+‎  .stat-card {
+‎    background: var(--card);
+‎    border: 1px solid var(--border);
+‎    border-radius: 18px;
+‎    padding: 1.4rem;
+‎    transition: transform 0.2s;
+‎  }
+‎
+‎  .stat-card:hover { transform: translateY(-4px); }
+‎
+‎  .stat-card.tall { grid-row: span 2; }
+‎
+‎  .stat-icon {
+‎    font-size: 1.8rem;
+‎    margin-bottom: 0.8rem;
+‎  }
+‎
+‎  .stat-num {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: 2rem;
+‎    font-weight: 700;
+‎    line-height: 1;
+‎    color: var(--ink);
+‎  }
+‎
+‎  .stat-label {
+‎    font-size: 0.8rem;
+‎    color: var(--muted);
+‎    margin-top: 4px;
+‎  }
+‎
+‎  .stat-card.accent-green { background: var(--green-light); }
+‎  .stat-card.accent-blue { background: var(--blue-light); }
+‎  .stat-card.accent-gold { background: var(--gold-light); }
+‎
+‎  /* SECTION */
+‎  section {
+‎    padding: 80px 5%;
+‎    max-width: 1100px;
+‎    margin: 0 auto;
+‎  }
+‎
+‎  .section-label {
+‎    font-size: 0.78rem;
+‎    font-weight: 500;
+‎    letter-spacing: 0.1em;
+‎    text-transform: uppercase;
+‎    color: var(--accent);
+‎    margin-bottom: 0.8rem;
+‎  }
+‎
+‎  .section-title {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: clamp(1.8rem, 3vw, 2.4rem);
+‎    font-weight: 700;
+‎    letter-spacing: -0.025em;
+‎    margin-bottom: 0.6rem;
+‎  }
+‎
+‎  .section-desc {
+‎    color: var(--muted);
+‎    max-width: 500px;
+‎    margin-bottom: 3rem;
+‎    font-size: 0.95rem;
+‎  }
+‎
+‎  /* CARD GRID */
+‎  .card-grid {
+‎    display: grid;
+‎    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+‎    gap: 20px;
+‎  }
+‎
+‎  .card {
+‎    background: var(--card);
+‎    border: 1px solid var(--border);
+‎    border-radius: 20px;
+‎    padding: 1.8rem;
+‎    transition: transform 0.25s, box-shadow 0.25s;
+‎    cursor: default;
+‎  }
+‎
+‎  .card:hover {
+‎    transform: translateY(-6px);
+‎    box-shadow: 0 16px 40px rgba(28,26,22,0.1);
+‎  }
+‎
+‎  .card-icon {
+‎    width: 48px;
+‎    height: 48px;
+‎    border-radius: 14px;
+‎    display: flex;
+‎    align-items: center;
+‎    justify-content: center;
+‎    font-size: 1.4rem;
+‎    margin-bottom: 1rem;
+‎  }
+‎
+‎  .card h3 {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: 1.15rem;
+‎    font-weight: 500;
+‎    margin-bottom: 0.5rem;
+‎    letter-spacing: -0.01em;
+‎  }
+‎
+‎  .card p {
+‎    color: var(--muted);
+‎    font-size: 0.88rem;
+‎    line-height: 1.6;
+‎  }
+‎
+‎  .card-tag {
+‎    display: inline-block;
+‎    margin-top: 1rem;
+‎    font-size: 0.75rem;
+‎    font-weight: 500;
+‎    padding: 4px 12px;
+‎    border-radius: 100px;
+‎    letter-spacing: 0.03em;
+‎  }
+‎
+‎  /* TIPS TABS */
+‎  .tabs {
+‎    display: flex;
+‎    gap: 8px;
+‎    margin-bottom: 2rem;
+‎    flex-wrap: wrap;
+‎  }
+‎
+‎  .tab-btn {
+‎    background: none;
+‎    border: 1px solid var(--border);
+‎    border-radius: 100px;
+‎    padding: 8px 20px;
+‎    font-family: 'DM Sans', sans-serif;
+‎    font-size: 0.88rem;
+‎    font-weight: 500;
+‎    color: var(--muted);
+‎    cursor: pointer;
+‎    transition: all 0.2s;
+‎  }
+‎
+‎  .tab-btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+‎  .tab-btn.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+‎
+‎  .tips-grid {
+‎    display: none;
+‎    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+‎    gap: 16px;
+‎    animation: fadeIn 0.3s ease;
+‎  }
+‎
+‎  .tips-grid.visible { display: grid; }
+‎
+‎  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+‎
+‎  .tip-item {
+‎    background: var(--card);
+‎    border: 1px solid var(--border);
+‎    border-radius: 16px;
+‎    padding: 1.2rem 1.4rem;
+‎    display: flex;
+‎    gap: 14px;
+‎    align-items: flex-start;
+‎    transition: transform 0.2s;
+‎  }
+‎
+‎  .tip-item:hover { transform: translateX(4px); }
+‎
+‎  .tip-num {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: 1.4rem;
+‎    font-weight: 700;
+‎    color: var(--border);
+‎    min-width: 32px;
+‎    line-height: 1;
+‎    margin-top: 2px;
+‎  }
+‎
+‎  .tip-text strong {
+‎    display: block;
+‎    font-size: 0.92rem;
+‎    font-weight: 500;
+‎    margin-bottom: 4px;
+‎    color: var(--ink);
+‎  }
+‎
+‎  .tip-text span {
+‎    font-size: 0.83rem;
+‎    color: var(--muted);
+‎  }
+‎
+‎  /* QUIZ / INTERACTIVE */
+‎  .quiz-wrap {
+‎    background: var(--ink);
+‎    border-radius: 24px;
+‎    padding: 3rem;
+‎    color: var(--cream);
+‎    max-width: 700px;
+‎    margin: 0 auto;
+‎  }
+‎
+‎  .quiz-wrap h2 {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: 1.7rem;
+‎    margin-bottom: 0.5rem;
+‎    letter-spacing: -0.02em;
+‎  }
+‎
+‎  .quiz-wrap p { color: rgba(247,243,236,0.65); margin-bottom: 2rem; font-size: 0.92rem; }
+‎
+‎  .quiz-q {
+‎    font-size: 1.05rem;
+‎    font-weight: 500;
+‎    margin-bottom: 1.2rem;
+‎  }
+‎
+‎  .quiz-options {
+‎    display: grid;
+‎    grid-template-columns: 1fr 1fr;
+‎    gap: 10px;
+‎    margin-bottom: 1.5rem;
+‎  }
+‎
+‎  .quiz-opt {
+‎    background: rgba(247,243,236,0.08);
+‎    border: 1px solid rgba(247,243,236,0.15);
+‎    border-radius: 12px;
+‎    padding: 12px 16px;
+‎    color: var(--cream);
+‎    font-family: 'DM Sans', sans-serif;
+‎    font-size: 0.88rem;
+‎    cursor: pointer;
+‎    text-align: left;
+‎    transition: all 0.2s;
+‎  }
+‎
+‎  .quiz-opt:hover { background: rgba(247,243,236,0.16); border-color: rgba(247,243,236,0.4); }
+‎  .quiz-opt.selected { background: var(--accent); border-color: var(--accent); }
+‎  .quiz-opt.correct { background: #3A6A4A; border-color: #3A6A4A; }
+‎  .quiz-opt.wrong { background: #8B2E2E; border-color: #8B2E2E; }
+‎
+‎  .quiz-next {
+‎    background: var(--accent);
+‎    color: white;
+‎    border: none;
+‎    border-radius: 100px;
+‎    padding: 12px 28px;
+‎    font-family: 'DM Sans', sans-serif;
+‎    font-weight: 500;
+‎    font-size: 0.92rem;
+‎    cursor: pointer;
+‎    transition: opacity 0.2s;
+‎  }
+‎
+‎  .quiz-next:disabled { opacity: 0.4; cursor: default; }
+‎  .quiz-next:not(:disabled):hover { opacity: 0.85; }
+‎
+‎  .quiz-progress {
+‎    display: flex;
+‎    gap: 6px;
+‎    margin-bottom: 2rem;
+‎  }
+‎
+‎  .quiz-dot {
+‎    height: 4px;
+‎    flex: 1;
+‎    border-radius: 2px;
+‎    background: rgba(247,243,236,0.2);
+‎    transition: background 0.3s;
+‎  }
+‎
+‎  .quiz-dot.done { background: var(--accent); }
+‎
+‎  .quiz-result {
+‎    text-align: center;
+‎    display: none;
+‎  }
+‎
+‎  .quiz-result.show { display: block; }
+‎
+‎  .quiz-score {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: 4rem;
+‎    font-weight: 700;
+‎    color: var(--accent);
+‎    line-height: 1;
+‎    margin-bottom: 0.5rem;
+‎  }
+‎
+‎  .quiz-msg { font-size: 1.05rem; margin-bottom: 1.5rem; }
+‎
+‎  .quiz-restart {
+‎    background: rgba(247,243,236,0.1);
+‎    border: 1px solid rgba(247,243,236,0.3);
+‎    color: var(--cream);
+‎    border-radius: 100px;
+‎    padding: 10px 24px;
+‎    cursor: pointer;
+‎    font-family: 'DM Sans', sans-serif;
+‎    font-size: 0.88rem;
+‎    transition: background 0.2s;
+‎  }
+‎
+‎  .quiz-restart:hover { background: rgba(247,243,236,0.2); }
+‎
+‎  /* BMI CALC */
+‎  .calc-wrap {
+‎    display: grid;
+‎    grid-template-columns: 1fr 1fr;
+‎    gap: 40px;
+‎    align-items: start;
+‎  }
+‎
+‎  .calc-form { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; }
+‎
+‎  .field-group { margin-bottom: 1.4rem; }
+‎
+‎  label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.03em; text-transform: uppercase; }
+‎
+‎  .input-row { display: flex; gap: 10px; }
+‎
+‎  input[type="number"] {
+‎    width: 100%;
+‎    padding: 10px 14px;
+‎    border: 1px solid var(--border);
+‎    border-radius: 10px;
+‎    font-family: 'DM Sans', sans-serif;
+‎    font-size: 1rem;
+‎    color: var(--ink);
+‎    background: var(--cream);
+‎    transition: border-color 0.2s;
+‎  }
+‎
+‎  input[type="number"]:focus { outline: none; border-color: var(--ink); }
+‎
+‎  .unit-btn {
+‎    padding: 10px 16px;
+‎    border: 1px solid var(--border);
+‎    border-radius: 10px;
+‎    background: none;
+‎    font-family: 'DM Sans', sans-serif;
+‎    font-size: 0.85rem;
+‎    font-weight: 500;
+‎    color: var(--muted);
+‎    cursor: pointer;
+‎    white-space: nowrap;
+‎    transition: all 0.2s;
+‎  }
+‎
+‎  .unit-btn.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+‎
+‎  .calc-btn {
+‎    width: 100%;
+‎    background: var(--ink);
+‎    color: var(--cream);
+‎    border: none;
+‎    border-radius: 100px;
+‎    padding: 13px;
+‎    font-family: 'DM Sans', sans-serif;
+‎    font-weight: 500;
+‎    font-size: 0.95rem;
+‎    cursor: pointer;
+‎    transition: background 0.2s;
+‎    margin-top: 0.5rem;
+‎  }
+‎
+‎  .calc-btn:hover { background: var(--accent); }
+‎
+‎  .bmi-result {
+‎    background: var(--card);
+‎    border: 1px solid var(--border);
+‎    border-radius: 20px;
+‎    padding: 2rem;
+‎  }
+‎
+‎  .bmi-number {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: 4.5rem;
+‎    font-weight: 700;
+‎    line-height: 1;
+‎    margin-bottom: 0.4rem;
+‎  }
+‎
+‎  .bmi-category {
+‎    font-size: 1rem;
+‎    font-weight: 500;
+‎    margin-bottom: 1.5rem;
+‎  }
+‎
+‎  .bmi-scale {
+‎    height: 8px;
+‎    border-radius: 100px;
+‎    background: linear-gradient(to right, #3A6A4A, #8BC34A, #FFC107, #D4622A, #C62828);
+‎    margin-bottom: 1rem;
+‎    position: relative;
+‎  }
+‎
+‎  .bmi-pointer {
+‎    position: absolute;
+‎    top: -5px;
+‎    width: 18px;
+‎    height: 18px;
+‎    border-radius: 50%;
+‎    background: var(--ink);
+‎    border: 3px solid white;
+‎    transform: translateX(-50%);
+‎    transition: left 0.5s ease;
+‎  }
+‎
+‎  .bmi-ranges {
+‎    display: flex;
+‎    justify-content: space-between;
+‎    font-size: 0.72rem;
+‎    color: var(--muted);
+‎    margin-bottom: 1.5rem;
+‎  }
+‎
+‎  .bmi-advice {
+‎    background: var(--cream);
+‎    border-radius: 12px;
+‎    padding: 1rem;
+‎    font-size: 0.88rem;
+‎    color: var(--muted);
+‎    line-height: 1.6;
+‎  }
+‎
+‎  /* FOOTER */
+‎  footer {
+‎    border-top: 1px solid var(--border);
+‎    padding: 2rem 5%;
+‎    text-align: center;
+‎    color: var(--muted);
+‎    font-size: 0.82rem;
+‎    max-width: 1100px;
+‎    margin: 0 auto;
+‎  }
+‎
+‎  /* DIVIDER */
+‎  .divider {
+‎    border: none;
+‎    border-top: 1px solid var(--border);
+‎    max-width: 1100px;
+‎    margin: 0 auto;
+‎  }
+‎
+‎  /* POMODORO */
+‎  .pomo-wrap {
+‎    background: var(--card);
+‎    border: 1px solid var(--border);
+‎    border-radius: 24px;
+‎    padding: 3rem;
+‎    text-align: center;
+‎    max-width: 400px;
+‎    margin: 0 auto;
+‎  }
+‎
+‎  .pomo-timer {
+‎    font-family: 'Fraunces', serif;
+‎    font-size: 5rem;
+‎    font-weight: 700;
+‎    letter-spacing: -0.04em;
+‎    line-height: 1;
+‎    margin-bottom: 0.4rem;
+‎  }
+‎
+‎  .pomo-phase {
+‎    font-size: 0.82rem;
+‎    color: var(--muted);
+‎    letter-spacing: 0.08em;
+‎    text-transform: uppercase;
+‎    margin-bottom: 2rem;
+‎  }
+‎
+‎  .pomo-ring {
+‎    width: 160px;
+‎    height: 160px;
+‎    margin: 0 auto 1.5rem;
+‎    position: relative;
+‎  }
+‎
+‎  .pomo-ring svg { transform: rotate(-90deg); }
+‎
+‎  .pomo-ring circle.bg { fill: none; stroke: var(--cream); stroke-width: 6; }
+‎  .pomo-ring circle.prog { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+‎
+‎  .pomo-controls { display: flex; gap: 12px; justify-content: center; margin-bottom: 1.5rem; }
+‎
+‎  .pomo-btn {
+‎    padding: 10px 24px;
+‎    border-radius: 100px;
+‎    font-family: 'DM Sans', sans-serif;
+‎    font-weight: 500;
+‎    font-size: 0.88rem;
+‎    cursor: pointer;
+‎    transition: all 0.2s;
+‎  }
+‎
+‎  .pomo-start { background: var(--ink); color: var(--cream); border: none; }
+‎  .pomo-start:hover { background: var(--accent); }
+‎  .pomo-reset { background: none; border: 1px solid var(--border); color: var(--muted); }
+‎  .pomo-reset:hover { border-color: var(--ink); color: var(--ink); }
+‎
+‎  .pomo-sessions {
+‎    display: flex;
+‎    gap: 8px;
+‎    justify-content: center;
+‎  }
+‎
+‎  .pomo-dot-s {
+‎    width: 10px;
+‎    height: 10px;
+‎    border-radius: 50%;
+‎    background: var(--border);
+‎    transition: background 0.3s;
+‎  }
+‎
+‎  .pomo-dot-s.done { background: var(--accent); }
+‎
+‎  /* WATER TRACKER */
+‎  .water-grid {
+‎    display: flex;
+‎    gap: 10px;
+‎    flex-wrap: wrap;
+‎    justify-content: center;
+‎    margin-bottom: 1.5rem;
+‎  }
+‎
+‎  .glass {
+‎    width: 52px;
+‎    height: 64px;
+‎    border: 2px solid var(--border);
+‎    border-radius: 4px 4px 8px 8px;
+‎    cursor: pointer;
+‎    position: relative;
+‎    overflow: hidden;
+‎    transition: border-color 0.2s;
+‎    background: var(--cream);
+‎  }
+‎
+‎  .glass::after {
+‎    content: '';
+‎    position: absolute;
+‎    bottom: 0;
+‎    left: 0;
+‎    right: 0;
+‎    height: 0%;
+‎    background: #3A8EC4;
+‎    transition: height 0.4s ease;
+‎    border-radius: 2px 2px 6px 6px;
+‎  }
+‎
+‎  .glass.filled::after { height: 100%; }
+‎  .glass.filled { border-color: #3A8EC4; }
+‎
+‎  .glass:hover { border-color: var(--ink); }
+‎
+‎  .water-label {
+‎    text-align: center;
+‎    font-family: 'Fraunces', serif;
+‎    font-size: 1.5rem;
+‎    font-weight: 700;
+‎    margin-bottom: 0.3rem;
+‎  }
+‎
+‎  .water-sub { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+‎
+‎  .water-reset {
+‎    display: block;
+‎    margin: 0 auto;
+‎    background: none;
+‎    border: 1px solid var(--border);
+‎    border-radius: 100px;
+‎    padding: 8px 20px;
+‎    font-family: 'DM Sans', sans-serif;
+‎    font-size: 0.82rem;
+‎    color: var(--muted);
+‎    cursor: pointer;
+‎    transition: all 0.2s;
+‎  }
+‎
+‎  .water-reset:hover { border-color: var(--ink); color: var(--ink); }
+‎
+‎  /* WIDE LAYOUT FOR TOOLS */
+‎  .tools-grid {
+‎    display: grid;
+‎    grid-template-columns: 1fr 1fr;
+‎    gap: 24px;
+‎    align-items: start;
+‎  }
+‎
+‎  @media (max-width: 768px) {
+‎    .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px 5% 50px; }
+‎    .hero-visual { display: none; }
+‎    .calc-wrap { grid-template-columns: 1fr; }
+‎    .tools-grid { grid-template-columns: 1fr; }
+‎    .quiz-options { grid-template-columns: 1fr; }
+‎    nav ul { display: none; }
+‎  }
+‎</style>
+‎</head>
+‎<body>
+‎
+‎<!-- NAV -->
+‎<nav>
+‎  <div class="nav-logo">hidup<span>.</span>baik</div>
+‎  <ul>
+‎    <li><a href="#kesehatan">Kesehatan</a></li>
+‎    <li><a href="#tips">Tips</a></li>
+‎    <li><a href="#tools">Tools</a></li>
+‎    <li><a href="#quiz">Quiz</a></li>
+‎  </ul>
+‎</nav>
+‎
+‎<!-- HERO -->
+‎<div class="hero">
+‎  <div>
+‎    <div class="hero-tag">Panduan Hidup Praktis</div>
+‎    <h1>Hidup lebih baik,<br><em>mulai hari ini.</em></h1>
+‎    <p>Tips, tools, dan insight tentang kesehatan, produktivitas, keuangan, dan mental health — tanpa basa-basi.</p>
+‎    <a href="#tips" class="hero-cta">Mulai Eksplor →</a>
+‎  </div>
+‎  <div class="hero-visual">
+‎    <div class="stat-card accent-green tall">
+‎      <div class="stat-icon">🌿</div>
+‎      <div class="stat-num">7–9</div>
+‎      <div class="stat-label">Jam tidur ideal per malam</div>
+‎    </div>
+‎    <div class="stat-card">
+‎      <div class="stat-icon">💧</div>
+‎      <div class="stat-num">2L</div>
+‎      <div class="stat-label">Kebutuhan air harian</div>
+‎    </div>
+‎    <div class="stat-card accent-blue">
+‎      <div class="stat-icon">🧠</div>
+‎      <div class="stat-num">25'</div>
+‎      <div class="stat-label">Fokus optimal Pomodoro</div>
+‎    </div>
+‎  </div>
+‎</div>
+‎
+‎<hr class="divider">
+‎
+‎<!-- TOPIK CARDS -->
+‎<section id="kesehatan">
+‎  <div class="section-label">Topik Utama</div>
+‎  <h2 class="section-title">Apa yang penting buat kamu?</h2>
+‎  <p class="section-desc">Dari tubuh sampai pikiran — semua ada di sini.</p>
+‎  <div class="card-grid">
+‎    <div class="card">
+‎      <div class="card-icon" style="background:#E3EFE7">🏃</div>
+‎      <h3>Aktivitas Fisik</h3>
+‎      <p>30 menit olahraga moderat sehari sudah cukup menurunkan risiko penyakit jantung hingga 35%. Tidak harus gym — jalan kaki pun efektif.</p>
+‎      <span class="card-tag" style="background:#E3EFE7;color:#3A6A4A">Kesehatan</span>
+‎    </div>
+‎    <div class="card">
+‎      <div class="card-icon" style="background:#E0EBF5">😴</div>
+‎      <h3>Kualitas Tidur</h3>
+‎      <p>Tidur yang buruk berdampak ke mood, memori, dan metabolisme. Konsistensi jam tidur lebih penting dari durasinya.</p>
+‎      <span class="card-tag" style="background:#E0EBF5;color:#1E4D78">Kesehatan</span>
+‎    </div>
+‎    <div class="card">
+‎      <div class="card-icon" style="background:#FAE8DF">💰</div>
+‎      <h3>Keuangan Pribadi</h3>
+‎      <p>Aturan 50-30-20: 50% kebutuhan, 30% keinginan, 20% tabungan & investasi. Sederhana, tapi banyak yang belum konsisten.</p>
+‎      <span class="card-tag" style="background:#FAE8DF;color:#D4622A">Keuangan</span>
+‎    </div>
+‎    <div class="card">
+‎      <div class="card-icon" style="background:#FDF4DC">🧠</div>
+‎      <h3>Mental Health</h3>
+‎      <p>Burnout bukan tanda kelemahan. Mengenali tanda-tandanya lebih awal jauh lebih efektif daripada menunggu sampai exhausted.</p>
+‎      <span class="card-tag" style="background:#FDF4DC;color:#B8860B">Mental</span>
+‎    </div>
+‎    <div class="card">
+‎      <div class="card-icon" style="background:#E3EFE7">🥗</div>
+‎      <h3>Nutrisi Dasar</h3>
+‎      <p>Bukan soal diet ketat — tapi soal pola makan yang bisa dijaga jangka panjang. Karbohidrat bukan musuh, gula berlebih yang bahaya.</p>
+‎      <span class="card-tag" style="background:#E3EFE7;color:#3A6A4A">Nutrisi</span>
+‎    </div>
+‎    <div class="card">
+‎      <div class="card-icon" style="background:#E0EBF5">⏱️</div>
+‎      <h3>Produktivitas</h3>
+‎      <p>Multitasking itu mitos — otak tidak bisa fokus pada dua hal sekaligus. Deep work selama 90 menit sehari sudah mengubah banyak hal.</p>
+‎      <span class="card-tag" style="background:#E0EBF5;color:#1E4D78">Produktivitas</span>
+‎    </div>
+‎  </div>
+‎</section>
+‎
+‎<hr class="divider">
+‎
+‎<!-- TIPS TABS -->
+‎<section id="tips">
+‎  <div class="section-label">Tips Praktis</div>
+‎  <h2 class="section-title">Langsung bisa dicoba</h2>
+‎  <p class="section-desc">Pilih kategori, baca, dan terapkan satu per satu.</p>
+‎
+‎  <div class="tabs">
+‎    <button class="tab-btn active" onclick="showTips('kesehatan', this)">Kesehatan</button>
+‎    <button class="tab-btn" onclick="showTips('keuangan', this)">Keuangan</button>
+‎    <button class="tab-btn" onclick="showTips('produktif', this)">Produktivitas</button>
+‎    <button class="tab-btn" onclick="showTips('mental', this)">Mental Health</button>
+‎  </div>
+‎
+‎  <div id="tips-kesehatan" class="tips-grid visible">
+‎    <div class="tip-item"><div class="tip-num">01</div><div class="tip-text"><strong>Minum air sebelum kopi</strong><span>Tubuh dehidrasi setelah tidur. Minum segelas air dulu sebelum kafein pagi.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">02</div><div class="tip-text"><strong>Jalan 10 menit setelah makan</strong><span>Turunkan lonjakan gula darah secara alami tanpa perlu gym.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">03</div><div class="tip-text"><strong>Tidur di jam yang sama</strong><span>Konsistensi jam tidur mengatur ritme sirkadian lebih efektif dari durasi tidur itu sendiri.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">04</div><div class="tip-text"><strong>Batasi layar 1 jam sebelum tidur</strong><span>Cahaya biru menekan melatonin — hormon yang bikin ngantuk.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">05</div><div class="tip-text"><strong>Makan perlahan, kunyah lebih banyak</strong><span>Rasa kenyang muncul 20 menit setelah makan. Makan cepat bikin overconsumption.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">06</div><div class="tip-text"><strong>Berjemur pagi 10–15 menit</strong><span>Vitamin D gratis dari sinar matahari pagi — baik untuk tulang dan imun.</span></div></div>
+‎  </div>
+‎
+‎  <div id="tips-keuangan" class="tips-grid">
+‎    <div class="tip-item"><div class="tip-num">01</div><div class="tip-text"><strong>Catat pengeluaran 30 hari</strong><span>Tidak bisa mengontrol apa yang tidak terlihat. Tracking satu bulan akan mengejutkan kamu.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">02</div><div class="tip-text"><strong>Dana darurat dulu, investasi kemudian</strong><span>Minimal 3–6 kali pengeluaran bulanan tersimpan di tempat yang liquid.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">03</div><div class="tip-text"><strong>Otomatisasi tabungan</strong><span>Set auto-transfer ke rekening tabungan tiap tanggal gajian. Out of sight, out of mind.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">04</div><div class="tip-text"><strong>Investasi reksa dana indeks</strong><span>Low cost, diversified, dan historically outperform mayoritas fund aktif dalam jangka panjang.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">05</div><div class="tip-text"><strong>Hindari hutang konsumtif</strong><span>Cicilan gadget dan liburan adalah kebalikan dari investasi — nilainya turun, bunganya naik.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">06</div><div class="tip-text"><strong>Pahami inflasi</strong><span>Uang Rp 1 juta sekarang ≠ Rp 1 juta 10 tahun lagi. Tabungan biasa tidak cukup.</span></div></div>
+‎  </div>
+‎
+‎  <div id="tips-produktif" class="tips-grid">
+‎    <div class="tip-item"><div class="tip-num">01</div><div class="tip-text"><strong>Tulis 3 prioritas pagi hari</strong><span>Sebelum buka email atau media sosial, tentukan 3 hal yang harus selesai hari ini.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">02</div><div class="tip-text"><strong>Teknik Pomodoro</strong><span>25 menit fokus, 5 menit istirahat. Setelah 4 sesi, istirahat panjang 15–30 menit.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">03</div><div class="tip-text"><strong>Matikan notifikasi saat kerja</strong><span>Setiap interupsi butuh rata-rata 23 menit untuk kembali fokus penuh.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">04</div><div class="tip-text"><strong>Kerjakan tugas berat di pagi hari</strong><span>Energi dan willpower paling tinggi di pagi hari — simpan untuk pekerjaan penting.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">05</div><div class="tip-text"><strong>Jangan multitasking</strong><span>Otak beralih antar tugas, bukan benar-benar paralel. Kualitas keduanya turun.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">06</div><div class="tip-text"><strong>Review mingguan setiap Jumat</strong><span>Evaluasi apa yang berhasil dan gagal dalam seminggu — untuk perbaikan minggu berikutnya.</span></div></div>
+‎  </div>
+‎
+‎  <div id="tips-mental" class="tips-grid">
+‎    <div class="tip-item"><div class="tip-num">01</div><div class="tip-text"><strong>Latih pernapasan 4-7-8</strong><span>Tarik napas 4 detik, tahan 7, keluarkan 8. Aktifkan sistem saraf parasimpatik dalam menit.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">02</div><div class="tip-text"><strong>Batasi media sosial</strong><span>Pasif scrolling terbukti meningkatkan kecemasan. Gunakan timer untuk batasi sesi harian.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">03</div><div class="tip-text"><strong>Journaling 5 menit</strong><span>Tulis 3 hal yang kamu syukuri hari ini. Rewire otak ke pola pikir yang lebih positif.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">04</div><div class="tip-text"><strong>Kenali tanda burnout</strong><span>Lelah terus, sinis, merasa tidak efektif — tiga tanda klasik burnout yang sering diabaikan.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">05</div><div class="tip-text"><strong>Hubungi orang yang kamu percaya</strong><span>Koneksi sosial adalah faktor terkuat dalam kebahagiaan jangka panjang — studi Harvard 80+ tahun.</span></div></div>
+‎    <div class="tip-item"><div class="tip-num">06</div><div class="tip-text"><strong>Istirahat itu bukan malas</strong><span>Produktivitas tanpa recovery adalah jalan menuju burnout. Jadwalkan istirahat seperti meeting.</span></div></div>
+‎  </div>
+‎</section>
+‎
+‎<hr class="divider">
+‎
+‎<!-- TOOLS: POMODORO + WATER -->
+‎<section id="tools">
+‎  <div class="section-label">Tools Interaktif</div>
+‎  <h2 class="section-title">Langsung pakai di sini</h2>
+‎  <p class="section-desc">Timer Pomodoro dan water tracker — dua tools sederhana yang berdampak besar.</p>
+‎
+‎  <div class="tools-grid">
+‎    <!-- POMODORO -->
+‎    <div class="pomo-wrap">
+‎      <div class="pomo-sessions" id="pomo-sessions">
+‎        <div class="pomo-dot-s" id="d1"></div>
+‎        <div class="pomo-dot-s" id="d2"></div>
+‎        <div class="pomo-dot-s" id="d3"></div>
+‎        <div class="pomo-dot-s" id="d4"></div>
+‎      </div>
+‎      <div style="margin: 1.5rem 0 0.4rem;">
+‎        <div class="pomo-ring">
+‎          <svg viewBox="0 0 160 160" width="160" height="160">
+‎            <circle class="bg" cx="80" cy="80" r="70"></circle>
+‎            <circle class="prog" id="pomo-circ" cx="80" cy="80" r="70" stroke-dasharray="439.8" stroke-dashoffset="0"></circle>
+‎          </svg>
+‎          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+‎            <div class="pomo-timer" id="pomo-timer">25:00</div>
+‎          </div>
+‎        </div>
+‎      </div>
+‎      <div class="pomo-phase" id="pomo-phase">FOKUS</div>
+‎      <div class="pomo-controls">
+‎        <button class="pomo-btn pomo-start" id="pomo-start-btn" onclick="togglePomo()">Mulai</button>
+‎        <button class="pomo-btn pomo-reset" onclick="resetPomo()">Reset</button>
+‎      </div>
+‎      <p style="font-size:0.78rem;color:rgba(28,26,22,0.45);text-align:center;">25 menit kerja · 5 menit istirahat</p>
+‎    </div>
+‎
+‎    <!-- WATER TRACKER -->
+‎    <div class="pomo-wrap" style="background:var(--card);border:1px solid var(--border);">
+‎      <h3 style="font-family:'Fraunces',serif;font-size:1.3rem;font-weight:500;margin-bottom:0.3rem;">Tracker Air Harian</h3>
+‎      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1.5rem;">Klik gelas untuk isi. Target: 8 gelas (2 liter).</p>
+‎      <div class="water-label" id="water-count">0 / 8</div>
+‎      <div class="water-sub" id="water-ml">0 ml dari 2000 ml</div>
+‎      <div class="water-grid" id="water-grid">
+‎        <!-- glasses will be added by JS -->
+‎      </div>
+‎      <div id="water-msg" style="text-align:center;font-size:0.85rem;color:var(--muted);margin-bottom:1rem;min-height:1.2em;"></div>
+‎      <button class="water-reset" onclick="resetWater()">Reset</button>
+‎    </div>
+‎  </div>
+‎</section>
+‎
+‎<hr class="divider">
+‎
+‎<!-- BMI CALCULATOR -->
+‎<section>
+‎  <div class="section-label">Kalkulator</div>
+‎  <h2 class="section-title">Cek BMI kamu</h2>
+‎  <p class="section-desc">Body Mass Index — indikator awal, bukan diagnosis. Konsultasikan ke dokter untuk penilaian lengkap.</
